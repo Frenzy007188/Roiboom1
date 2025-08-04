@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROIBoom - Investment Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>ROIBoom</span>
+                </div>
+                <!-- Mobile menu toggle button -->
+                <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+                <!-- Desktop user menu (hidden on mobile) -->
+                <div class="user-menu desktop-user-menu">
+                    <div class="balance-display">
+                        <i class="fas fa-wallet"></i>
+                        <span id="header-balance">₦0</span>
+                    </div>
+                    <span class="user-name" id="user-name">Welcome, User</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+        <span class="close-mobile-menu" id="close-mobile-menu">&times;</span>
+        <nav class="nav-menu mobile-nav-menu">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#wallet" class="nav-link">Wallet</a>
+            <a href="#investments" class="nav-link">Investments</a>
+            <a href="#referral" class="nav-link">Referral</a>
+            <a href="#transactions" class="nav-link">Transactions</a>
+            <a href="#contact" class="nav-link">Support</a>
+        </nav>
+        <!-- User menu inside mobile nav -->
+        <div class="user-menu mobile-user-menu">
+            <div class="balance-display">
+                <i class="fas fa-wallet"></i>
+                <span id="header-balance-mobile">₦0</span>
+            </div>
+            <span class="user-name" id="user-name-mobile">Welcome, User</span>
+            <button class="logout-btn" id="logout-btn-mobile">Logout</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🚀 ROIBOOM IS LIVE! 💥</div>
+                <h1 class="hero-title">Your Gateway to Safe and <span class="text-primary">Steady Returns</span></h1>
+                <p class="hero-description">
+                    Welcome to ROIBoom, the ultimate investment platform designed to deliver real, tangible results without the
+                    stress, risk, or broken promises of traditional investment schemes.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 id="hero-balance">₦0</h3>
+                        <p>Wallet Balance</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 id="hero-invested">₦0</h3>
+                        <p>Total Invested</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 id="hero-profit">₦0</h3>
+                        <p>Total Profit</p>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <button class="cta-btn primary" id="deposit-btn">
+                        <i class="fas fa-plus"></i> Deposit Funds
+                    </button>
+                    <button class="cta-btn secondary" id="invest-now-btn">
+                        <i class="fas fa-chart-line"></i> Start Investing
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallet Section -->
+    <section id="wallet" class="wallet-section">
+        <div class="container">
+            <h2>Your Wallet</h2>
+            <div class="wallet-overview">
+                <div class="wallet-card main-balance">
+                    <div class="wallet-header">
+                        <h3>Main Balance</h3>
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="balance-amount" id="main-balance">₦0</div>
+                    <div class="wallet-actions">
+                        <button class="wallet-btn deposit" id="deposit-modal-btn">
+                            <i class="fas fa-plus"></i> Deposit
+                        </button>
+                        <button class="wallet-btn withdraw" id="withdraw-modal-btn">
+                            <i class="fas fa-minus"></i> Withdraw
+                        </button>
+                    </div>
+                </div>
+
+                <div class="wallet-card profit-balance">
+                    <div class="wallet-header">
+                        <h3>Profit Balance</h3>
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="balance-amount" id="profit-balance">₦0</div>
+                    <div class="wallet-actions">
+                        <button class="wallet-btn transfer" id="transfer-profit-btn">
+                            <i class="fas fa-exchange-alt"></i> Transfer to Main
+                        </button>
+                    </div>
+                </div>
+
+                <div class="wallet-card referral-balance">
+                    <div class="wallet-header">
+                        <h3>Referral Earnings</h3>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="balance-amount" id="referral-balance">₦0</div>
+                    <div class="wallet-actions">
+                        <button class="wallet-btn transfer" id="transfer-referral-btn">
+                            <i class="fas fa-exchange-alt"></i> Transfer to Main
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deposit Modal -->
+    <div id="deposit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-plus"></i> Deposit Funds</h2>
+            <form id="deposit-form">
+                <div class="form-group">
+                    <label for="deposit-amount">Deposit Amount (₦)</label>
+                    <input type="number" id="deposit-amount" min="1000" step="100" required>
+                    <small>Minimum deposit: ₦1,000</small>
+                </div>
+                
+
+                <button type="submit" class="submit-btn" >
+                 <a href="https://test-checkout.korapay.com/pay/7hGEMlHtjjzdhly"><i class="fas fa-credit-card"></i> Proceed to Paymeeeent</a>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div id="withdraw-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-minus"></i> Withdraw Funds</h2>
+            <form id="withdraw-form">
+                <div class="form-group">
+                    <label for="withdraw-amount">Withdrawal Amount (₦)</label>
+                    <input type="number" id="withdraw-amount" min="1000" step="100" required>
+                    <small>Minimum withdrawal: ₦1,000 | Available: <span id="available-balance">₦0</span></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bank-name">Bank Name</label>
+                    <select id="bank-name" required>
+                        <option value="">Select Bank</option>
+                        <option value="access">Access Bank</option>
+                        <option value="gtb">GTBank</option>
+                        <option value="first-bank">First Bank</option>
+                        <option value="zenith">Zenith Bank</option>
+                        <option value="uba">UBA</option>
+                        <option value="fidelity">Fidelity Bank</option>
+                        <option value="union">Union Bank</option>
+                        <option value="sterling">Sterling Bank</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="account-number">Account Number</label>
+                    <input type="text" id="account-number" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="account-name">Account Name</label>
+                    <input type="text" id="account-name" required>
+                </div>
+
+                <div class="withdrawal-fee">
+                    <p>Withdrawal Fee: ₦50 | You will receive: <span id="net-amount">₦0</span></p>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Withdrawal Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div id="investment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-chart-line"></i> Purchase Investment Task</h2>
+            <form id="investment-form">
+                <div class="balance-check">
+                    <p>Available Balance: <span id="modal-balance">₦0</span></p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="investment-amount">Investment Amount (₦)</label>
+                    <input type="number" id="investment-amount" min="20000" max="500000" step="1000" required>
+                    <small>Minimum: ₦20,000 | Maximum: ₦500,000</small>
+                </div>
+                
+                <div class="investment-preview">
+                    <div class="preview-item">
+                        <span>Investment:</span>
+                        <span id="preview-investment">₦0</span>
+                    </div>
+                    <div class="preview-item">
+                        <span>Day 7 Return (Capital):</span>
+                        <span id="preview-capital">₦0</span>
+                    </div>
+                    <div class="preview-item">
+                        <span>Day 14 Profit (50%):</span>
+                        <span id="preview-profit">₦0</span>
+                    </div>
+                    <div class="preview-item total">
+                        <span>Total Return:</span>
+                        <span id="preview-total">₦0</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-shopping-cart"></i> Purchase Investment Task
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Investments Section -->
+    <section id="investments" class="investments-section">
+        <div class="container">
+            <h2>Your Investment Tasks</h2>
+            <div class="investments-overview">
+                <div class="investment-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-tasks"></i>
+                        <div class="stat-info">
+                            <h3 id="active-investments">0</h3>
+                            <p>Active Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3 id="completed-investments">0</h3>
+                            <p>Completed Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <h3 id="pending-returns">₦0</h3>
+                            <p>Pending Returns</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="investments-table">
+                    <div class="table-header">
+                        <h3>Investment History</h3>
+                        <button class="refresh-btn" id="refresh-investments">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="investments-table">
+                            <thead>
+                                <tr>
+                                    <th>Task ID</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Capital Return</th>
+                                    <th>Profit</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="investments-tbody">
+                                <tr>
+                                    <td colspan="7" class="no-investments">No investment tasks yet. Purchase your first task!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transactions Section -->
+    <section id="transactions" class="transactions-section">
+        <div class="container">
+            <h2>Transaction History</h2>
+            <div class="transaction-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="deposit">Deposits</button>
+                <button class="filter-btn" data-filter="withdrawal">Withdrawals</button>
+                <button class="filter-btn" data-filter="investment">Investments</button>
+                <button class="filter-btn" data-filter="profit">Profits</button>
+                <button class="filter-btn" data-filter="referral">Referrals</button>
+            </div>
+            
+            <div class="transactions-table">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <tr>
+                            <td colspan="5" class="no-transactions">No transactions yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral Section -->
+    <section id="referral" class="referral">
+        <div class="container">
+            <div class="section-header">
+                <h2>🎁 Referral Program</h2>
+                <p class="section-subtitle">Earn ₦1,000 for every successful referral!</p>
+            </div>
+
+            <div class="referral-stats">
+                <div class="referral-card">
+                    <i class="fas fa-users"></i>
+                    <h3 id="total-referrals">0</h3>
+                    <p>Total Referrals</p>
+                </div>
+                <div class="referral-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3 id="total-referral-earnings">₦0</h3>
+                    <p>Total Earnings</p>
+                </div>
+                <div class="referral-card">
+                    <i class="fas fa-calendar-month"></i>
+                    <h3 id="monthly-referrals">0</h3>
+                    <p>This Month</p>
+                </div>
+            </div>
+
+            <div class="referral-link-section">
+                <h3>Your Referral Link:</h3>
+                <div class="referral-link-container">
+                    <input type="text" id="referral-link" readonly>
+                    <button id="copy-link-btn">
+                        <i class="fas fa-copy"></i> Copy Link
+                    </button>
+                </div>
+                <p>Share this link to start earning referral bonuses!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>📞 Customer Support</h2>
+                <p class="section-subtitle">We're Here to Help 24/7</p>
+            </div>
+
+            <div class="support-options">
+                <div class="support-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Live Chat</h3>
+                    <p>Get instant help from our support team</p>
+                    <button class="support-btn" id="live-chat-btn">Start Chat</button>
+                </div>
+                
+                <div class="support-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Support</h3>
+                    <p>Send us your questions and concerns</p>
+                    <button class="support-btn" id="email-support-btn">Send Email</button>
+                </div>
+                
+                <div class="support-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone Support</h3>
+                    <p>Call us directly for urgent matters</p>
+                    <button class="support-btn" id="phone-support-btn">Call Now</button>
+                </div>
+            </div>
+
+            <div class="contact-form-section">
+                <h3>Send us a message</h3>
+                <form id="contact-form" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <select id="contact-subject" required>
+                            <option value="">Select Subject</option>
+                            <option value="deposit">Deposit Issues</option>
+                            <option value="withdrawal">Withdrawal Issues</option>
+                            <option value="investment">Investment Questions</option>
+                            <option value="referral">Referral Program</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>ROIBoom</span>
+                    </div>
+                    <p>Your Trusted Partner in Wealth Creation</p>
+                    <p class="copyright">© 2025 ROIBoom. All Rights Reserved.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Platform:</h4>
+                        <ul>
+                            <li><a href="#wallet">Wallet</a></li>
+                            <li><a href="#investments">Investments</a></li>
+                            <li><a href="#referral">Referral Program</a></li>
+                            <li><a href="#transactions">Transactions</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-group">
+                        <h4>Support:</h4>
+                        <ul>
+                            <li><a href="#contact">Contact Us</a></li>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-group">
+                        <h4>Connect:</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-twitter"></i> @ROIBoomOfficial</a>
+                            <a href="#"><i class="fab fa-telegram"></i> ROIBoom Support</a>
+                            <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p><strong>Secured by Flutterwave</strong> | SSL Encrypted | 24/7 Support</p>
+                <p>ROIBoom is committed to helping you achieve your financial goals with confidence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
